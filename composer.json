@@ -1,0 +1,31 @@
+{
+    "name": "paulido/laravel-datatable",
+    "description": "this is laravel datatable package",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Paul Ido",
+            "email": "paulido92@gmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "barryvdh/laravel-dompdf": "^3.1",
+        "maatwebsite/excel": "^3.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Paulido\\Datatable\\": "src"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Paulido\\Datatable\\Providers\\DatatableServiceProvider"
+            ]
+        }
+    }
+}
+
