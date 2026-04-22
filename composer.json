@@ -1,5 +1,5 @@
 {
-    "name": "paulido/laravel-datatable",
+    "name": "idpuniv/laravel-datatable",
     "description": "this is laravel datatable package",
     "type": "project",
     "license": "MIT",
@@ -17,13 +17,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Paulido\\Datatable\\": "src"
+            "Idpuniv\\DataTable\\": "src"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Paulido\\Datatable\\Providers\\DatatableServiceProvider"
+                "Idpuniv\\DataTable\\Providers\\DataTableServiceProvider",
+                "Idpuniv\\DataTable\\Providers\\InstallServiceProvider"
             ]
         }
     }

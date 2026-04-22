@@ -35,4 +35,4 @@
     </tbody>
 </table>
 
-@include('components.pagination', ['data' => $data])
+@include('partials.pagination', ['data' => $data])

@@ -1,13 +1,14 @@
 <?php
 
-namespace Paulido\Datatable\Console\Commands;
+namespace Idpuniv\DataTable\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
 class InstallCommand extends Command
 {
-    protected $signature = 'datatable:install';
+    
+    protected $signature = 'datatable:install {--s : Publish services} {--j : Include JS files in publishing}';
     protected $description = 'Install the Base package';
 
     public function handle()
@@ -17,8 +18,7 @@ class InstallCommand extends Command
         // Publish application files (app directory)
         $this->publishApp();
 
-        // Publish seeders (database seeders)
-        $this->publishSeeders();
+        $this->publishResources();
 
         $this->info('Installation complete.');
     }
@@ -28,14 +28,16 @@ class InstallCommand extends Command
      */
     private function publishApp()
     {
-        $source = __DIR__ . '/../../'; // Source directory
-        $destination = app_path(); // Destination application directory
+        $source = __DIR__ . '/../../';
+        $destination = app_path();
 
         $files = File::allFiles($source);
 
-        // Files to exclude from publishing
+        $withServices = $this->option('s');
+
         $exclude = [
-            'Providers/DatatableServiceProvider.php',
+            'Providers/DataTableServiceProvider.php',
+            'Providers/InstallServiceProvider.php',
             'Console/Commands/InstallCommand.php',
         ];
 
@@ -43,47 +45,84 @@ class InstallCommand extends Command
 
             $relativePath = $file->getRelativePathname();
 
-            // Skip excluded files
+            // Exclusions fixes
             if (in_array($relativePath, $exclude)) {
                 continue;
             }
 
+            // 👉 SI PAS -s → on ignore les services
+            if (!$withServices) {
+                if (str_starts_with($relativePath, 'Services/')) {
+                    continue;
+                }
+            }
+            // 👉 SI -s → on ne fait rien → les services passent
+
             $content = $file->getContents();
 
-            // Correct namespace for app files
             $content = str_replace(
-                'namespace Paulido\\Datatable\\App\\',
+                'namespace Idpuniv\\DataTable\\',
                 'namespace App\\',
                 $content
             );
 
             $content = str_replace(
-                'Paulido\\Datatable\\App\\',
+                'Idpuniv\\DaTatable\\',
                 'App\\',
                 $content
             );
 
             $target = $destination . '/' . $relativePath;
 
-            // Ensure the directory exists before writing the file
             File::ensureDirectoryExists(dirname($target));
             File::put($target, $content);
         }
 
-        $this->info('App files published (with exclusions).');
+        $this->info(
+            $withServices
+                ? 'App files published WITH services.'
+                : 'App files published WITHOUT services.'
+        );
     }
 
-    /**
-     * Publish database seeders
-     */
-    private function publishSeeders()
+    private function publishResources()
     {
-        $source = __DIR__ . '/../../../database/seeders'; // Source seeders directory
-        $destination = database_path('seeders'); // Destination seeders directory
+        $this->info('Publishing resources...');
 
-        // Copy the seeders directory to the application
-        File::copyDirectory($source, $destination);
+        $source = __DIR__ . '/../../../resources';
+        $destination = resource_path();
 
-        $this->info('Seeders published.');
+        if (!File::exists($source)) {
+            $this->error("Resources source not found: {$source}");
+            return;
+        }
+
+        $includeJs = $this->option('j');
+
+        $files = File::allFiles($source);
+
+        foreach ($files as $file) {
+
+            $relativePath = $file->getRelativePathname();
+
+            // 👉 sans -j → on ignore JS
+            if (!$includeJs && str_starts_with($relativePath, 'js/')) {
+                continue;
+            }
+
+            // 👉 avec -j → on inclut tout (donc JS aussi)
+            // rien à faire ici
+
+            $target = $destination . '/' . $relativePath;
+
+            File::ensureDirectoryExists(dirname($target));
+            File::copy($file->getRealPath(), $target);
+        }
+
+        $this->info(
+            $includeJs
+                ? 'All resources published (including JS).'
+                : 'Resources published without JS.'
+        );
     }
 }

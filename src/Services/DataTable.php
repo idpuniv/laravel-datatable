@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\DataTable;
+namespace Idpuniv\DataTable\Services;
 
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Builder;
