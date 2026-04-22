@@ -1,14 +1,9 @@
-Creating a package for this is an excellent idea for your future projects in Burkina Faso or elsewhere. It follows the "DRY" (Don't Repeat Yourself) principle and makes your professional stack much cleaner.
-
-Here is a comprehensive `README.md` in English, designed for a GitHub repository or a private Composer package.
-
----
 
 # Laravel AJAX DataTable Manager
 
 A lightweight, robust, and framework-agnostic (no Alpine.js, no jQuery required) solution to handle server-side filtering, sorting, and pagination in Laravel applications.
 
-## 🚀 Features
+## Features
 
 - **Zero-Footprint Personalization**: Designed to be reusable across any model.
 - **Pure JavaScript**: No heavy dependencies. Works with standard Bootstrap/Tailwind.
@@ -19,7 +14,7 @@ A lightweight, robust, and framework-agnostic (no Alpine.js, no jQuery required)
 
 ---
 
-## 📦 Installation
+## Installation
 
 1. **Publish the Assets**:
    Place `DataTable.php` in your `app/Services` folder and `datatable-manager.js` in your `public/js` folder.
@@ -246,7 +241,7 @@ Wrap your table in a container and add the `.dt-filter` class to your inputs.
 ```
 ---
 
-## ⚙️ Configuration Options
+## Configuration Options
 
 ### PHP API
 | Method | Description |
@@ -266,13 +261,6 @@ Wrap your table in a container and add the `.dt-filter` class to your inputs.
 
 ---
 
-## 🛡 Robustness & Error Handling
+## License
 
-- **PHP**: If a filter fails (e.g., column name typo), the service logs the error to `laravel.log` and silently reverts to the original query to keep the page functional.
-- **JS**: The manager uses `.finally()` blocks to ensure the UI remains interactive even if the network fails. It also checks for the existence of the container before attempting any DOM manipulation.
-
----
-
-## 📄 License
-
-The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
+This project is licensed under the MIT License - see the [MIT License](https://opensource.org/license/MIT) for details.
